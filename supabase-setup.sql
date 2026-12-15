@@ -45,7 +45,7 @@ create table if not exists public.student_registrations (
   submitted_at timestamptz not null default now()
 );
 
-create index if not exists student_enrollments_student_id_idx
+create index if not exists student.enrollments_student_id_idx
   on public.student_enrollments (student_id);
 
 create or replace function public.is_admin()
