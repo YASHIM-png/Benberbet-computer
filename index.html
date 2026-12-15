@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f3">
+  <meta name="description" content="Learn digital and ICT skills at BENBERBET COMPUTER INSTITUTE in Keffi, Nigeria.">
+  <title>BENBERBET COMPUTER INSTITUTE — ICT Training in Keffi</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --ink: #1d2926;
+      --muted: #75817c;
+      --green: #245c4b;
+      --green-dark: #19493b;
+      --lime: #d7ed9f;
+      --paper: #f5f7f3;
+      --white: #fff;
+      --line: #e6ebe5;
+      --shadow: 0 18px 50px rgba(34, 57, 48, .09);
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; }
+    .shell { max-width: 1240px; margin: 0 auto; padding: 0 42px; }
+
+    header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(29, 41, 38, .06);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font: 800 17px Manrope, sans-serif; letter-spacing: -.5px; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; color: var(--white); background: var(--green); border-radius: 12px; }
+    .brand-mark svg { width: 20px; }
+    nav { display: flex; align-items: center; gap: 31px; font-size: 13px; font-weight: 600; color: #53615b; }
+    nav a:hover { color: var(--green); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn { border: 0; border-radius: 9px; padding: 12px 18px; font-size: 13px; font-weight: 700; transition: .18s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-quiet { background: transparent; color: var(--ink); }
+    .btn-primary { background: var(--green); color: white; }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-outline { background: white; color: var(--green); border: 1px solid var(--line); }
+
+    main { min-height: calc(100vh - 82px); }
+    .page { display: none; }
+    .page.active { display: block; }
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 50px; padding: 74px 0 78px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--green); background: #e9f1e8; border-radius: 99px; padding: 8px 12px; text-transform: uppercase; letter-spacing: 1.2px; font-size: 10px; font-weight: 800; }
+    .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: #79a961; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font: 800 clamp(43px, 5vw, 66px)/1.08 Manrope, sans-serif; letter-spacing: -3.4px; max-width: 610px; margin: 22px 0 20px; }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 490px; color: var(--muted); line-height: 1.8; font-size: 15px; margin-bottom: 28px; }
+    .hero-buttons { display: flex; gap: 12px; align-items: center; }
+    .hero-buttons .btn { padding: 15px 20px; }
+    .learners { display: flex; align-items: center; gap: 12px; margin-top: 31px; color: var(--muted); font-size: 11px; }
+    .avatar-stack { display: flex; padding-left: 5px; }
+    .avatar { width: 29px; height: 29px; display: grid; place-items: center; margin-left: -5px; border: 2px solid var(--paper); border-radius: 50%; font-size: 11px; font-weight: 700; color: #35564a; background: #dce8d9; }
+    .avatar:nth-child(2) { background: #f1d8c8; color: #76543d; }
+    .avatar:nth-child(3) { background: #d9deef; color: #4a5276; }
+    .avatar:nth-child(4) { background: #e9e2b9; color: #71663c; }
+    .learners strong { color: var(--ink); }
+    .hero-art { min-height: 410px; position: relative; display: grid; place-items: center; }
+    .art-backdrop { position: absolute; width: min(100%, 455px); height: 340px; border-radius: 42% 58% 53% 47% / 49% 42% 58% 51%; background: #e4ecd9; transform: rotate(-7deg); }
+    .art-card { z-index: 1; position: relative; width: min(82%, 350px); background: white; border-radius: 20px; padding: 22px; box-shadow: var(--shadow); transform: rotate(2deg); }
+    .art-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); }
+    .art-top strong { color: var(--ink); font-size: 13px; }
+    .course-art { height: 160px; margin: 18px 0; border-radius: 14px; display: grid; place-items: center; overflow: hidden; background: linear-gradient(140deg, #bed9c2, #e1edce); }
+    .course-art svg { width: 77%; height: 95%; }
+    .art-course-title { font: 700 16px Manrope, sans-serif; letter-spacing: -.3px; margin-bottom: 7px; }
+    .art-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+    .progress { height: 5px; border-radius: 10px; background: #edf0ea; margin-top: 15px; overflow: hidden; }
+    .progress span { display: block; width: 68%; height: 100%; background: #7aa76d; border-radius: inherit; }
+    .float-note { z-index: 2; position: absolute; right: 0; bottom: 42px; background: white; border-radius: 13px; padding: 14px 17px; box-shadow: var(--shadow); font-size: 11px; color: var(--muted); }
+    .float-note strong { display: block; color: var(--ink); font-size: 17px; margin-bottom: 3px; }
+    .float-icon { position: absolute; top: 34px; left: 18px; z-index: 2; width: 53px; height: 53px; display: grid; place-items: center; border-radius: 16px; background: var(--lime); font-size: 24px; box-shadow: var(--shadow); }
+
+    .trust-row { border-top: 1px solid var(--line); padding: 24px 0; display: flex; justify-content: space-between; align-items: center; color: #8a9690; font-size: 11px; }
+    .trust-row strong { color: #68756f; font: 800 13px Manrope, sans-serif; letter-spacing: -.3px; }
+    .trust-label { letter-spacing: 1.2px; text-transform: uppercase; font-size: 9px; }
+    .section { padding: 68px 0 76px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 29px; }
+    .section-heading h2 { font: 800 31px Manrope, sans-serif; letter-spacing: -1.2px; margin: 0 0 8px; }
+    .section-heading p { color: var(--muted); font-size: 13px; margin: 0; }
+    .text-link { color: var(--green); font-size: 12px; font-weight: 700; }
+    .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .course-card { overflow: hidden; border-radius: 16px; background: white; border: 1px solid #edf0eb; transition: .2s ease; }
+    .course-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .course-image { height: 175px; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .course-image svg { width: 72%; height: 85%; }
+    .course-image.one { background: #e6eedf; }
+    .course-image.two { background: #f0e9dd; }
+    .course-image.three { background: #e1e9ed; }
+    .course-tag { position: absolute; top: 13px; left: 13px; border-radius: 99px; background: rgba(255,255,255,.82); padding: 6px 9px; color: #52635a; font-size: 9px; font-weight: 700; }
+    .course-details { padding: 17px; }
+    .course-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; margin-bottom: 10px; }
+    .course-details h3 { font: 700 15px Manrope, sans-serif; letter-spacing: -.4px; margin-bottom: 12px; }
+    .course-footer { padding-top: 12px; border-top: 1px solid #f0f2ee; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); }
+    .rating { color: #bc8538; font-weight: 700; }
+    .price { color: var(--green); font-weight: 700; }
+    .callout { background: var(--green); color: white; border-radius: 20px; padding: 42px 48px; display: flex; justify-content: space-between; align-items: center; margin: 20px 0 76px; }
+    .callout h2 { font: 800 27px Manrope, sans-serif; letter-spacing: -.8px; margin: 0 0 8px; }
+    .callout p { color: #c4d6ce; font-size: 13px; margin: 0; }
+    .callout .btn { color: var(--ink); background: var(--lime); white-space: nowrap; padding: 14px 20px; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 32px; color: var(--muted); font-size: 11px; display: flex; justify-content: space-between; gap: 16px; }
+    footer a { margin-left: 20px; }
+    .footer-contact { display: grid; gap: 5px; line-height: 1.5; }
+    .digital-services { color: var(--muted); font-size: 12px; line-height: 1.8; max-width: 750px; }
+    .digital-services strong { color: var(--ink); }
+
+    @media print {
+      @page { size: A4; margin: 18mm; }
+      body > .shell { display: none !important; }
+      body > #guardian-document { display: block !important; position: absolute; inset: 0; padding: 0; color: #17231f; background: #fff; font: 12px/1.6 Arial, sans-serif; }
+      #guardian-document h1, #guardian-document h2, #guardian-document h3 { color: #17231f; letter-spacing: 0; }
+      #guardian-document h1 { font-size: 23px; margin: 0 0 4px; }
+      #guardian-document h2 { font-size: 18px; margin: 0 0 3px; }
+      #guardian-document h3 { font-size: 14px; margin: 22px 0 8px; }
+      .print-header { text-align: center; padding-bottom: 15px; border-bottom: 2px solid #245c4b; }
+      .print-address { font-size: 10px; color: #405048; }
+      .print-title { text-align: center; margin: 22px 0; font-size: 18px; font-weight: bold; text-transform: uppercase; }
+      .print-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+      .print-detail { border-bottom: 1px solid #bcc6bf; padding: 5px 0; }
+      .print-detail strong { display: block; font-size: 9px; text-transform: uppercase; color: #536159; }
+      .print-courses { columns: 2; column-gap: 22px; line-height: 1.35; margin: 14px 0 20px; }
+      .print-courses li { margin: 2px 0; break-inside: avoid; }
+      .print-declaration { border: 1px solid #aeb9b1; padding: 12px; margin-top: 12px; break-inside: avoid; }
+      .print-declaration p { margin: 7px 0; }
+      .print-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; margin-top: 42px; }
+      .signature-line { border-top: 1px solid #28352e; padding-top: 6px; font-size: 10px; }
+      .print-signatures, .print-note { break-inside: avoid; }
+      .print-note { margin-top: 24px; font-size: 9px; color: #66716b; }
+    }
+
+    .portal-wrap { min-height: calc(100vh - 82px); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 70px; padding: 55px 0; }
+    .portal-intro h1 { font-size: 48px; letter-spacing: -2px; }
+    .portal-intro p { line-height: 1.8; color: var(--muted); max-width: 400px; }
+    .portal-bullets { display: grid; gap: 15px; margin-top: 28px; font-size: 13px; color: #4d5c55; }
+    .portal-bullets span { display: flex; gap: 10px; align-items: center; }
+    .check { color: var(--green); background: #e5eee1; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; font-weight: 700; }
+    .login-card { background: white; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 34px; max-width: 430px; width: 100%; justify-self: center; }
+    .login-card h2 { font: 800 24px Manrope, sans-serif; letter-spacing: -.6px; margin-bottom: 8px; }
+    .login-card > p { color: var(--muted); font-size: 12px; margin-bottom: 26px; }
+    .field { display: grid; gap: 7px; margin-bottom: 17px; }
+    .field label { font-size: 11px; font-weight: 700; color: #43524b; }
+    .field input { border: 1px solid #dfe5df; border-radius: 8px; padding: 13px 12px; color: var(--ink); outline: none; background: #fff; font-size: 13px; }
+    .field input:focus { border-color: #82a992; box-shadow: 0 0 0 3px rgba(36,92,75,.09); }
+    .field textarea, .field select { border: 1px solid #dfe5df; border-radius: 8px; padding: 13px 12px; color: var(--ink); outline: none; background: #fff; font: inherit; font-size: 13px; }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .field textarea:focus, .field select:focus { border-color: #82a992; box-shadow: 0 0 0 3px rgba(36,92,75,.09); }
+    .field-hint { color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .registration-mode { max-width: 700px; justify-self: stretch; }
+    .registration-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .registration-fields .field { min-width: 0; }
+    .course-select { border: 1px solid var(--line); border-radius: 10px; padding: 13px; margin: 0 0 16px; }
+    .course-select legend { padding: 0 6px; font-size: 11px; font-weight: 700; color: #43524b; }
+    .course-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 14px; }
+    .course-option { display: flex; align-items: flex-start; gap: 8px; color: #4d5c55; font-size: 11px; line-height: 1.45; }
+    .course-option input { margin: 2px 0 0; accent-color: var(--green); }
+    .registration-success { background: white; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 28px; width: 100%; }
+    .registration-success h2 { font: 800 24px Manrope, sans-serif; letter-spacing: -.6px; }
+    .registration-success p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .success-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .institute-contact { display: grid; gap: 8px; color: var(--muted); font-size: 10px; line-height: 1.6; margin-top: 24px; }
+    .print-document { display: none; }
+    .form-row { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--muted); margin: 2px 0 20px; }
+    .remember { display: flex; align-items: center; gap: 6px; }
+    .form-row a { color: var(--green); font-weight: 700; }
+    .login-submit { width: 100%; padding: 14px; }
+    .login-foot { text-align: center; color: var(--muted); font-size: 11px; margin: 19px 0 0 !important; }
+    .login-foot a { color: var(--green); font-weight: 700; }
+    .message { display: none; margin-top: 14px; padding: 10px 12px; border-radius: 8px; background: #edf5e9; color: var(--green); font-size: 11px; line-height: 1.5; }
+    .message.visible { display: block; }
+    .admin-badge { display: inline-flex; gap: 7px; align-items: center; color: #725d31; background: #f7f1df; padding: 7px 10px; border-radius: 99px; text-transform: uppercase; font-size: 9px; font-weight: 800; letter-spacing: .9px; margin-bottom: 15px; }
+    .admin-badge .dot { width: 6px; height: 6px; background: #caa354; border-radius: 50%; }
+    .dashboard { padding: 52px 0 76px; }
+    .dash-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .dash-actions { display: flex; align-items: center; gap: 9px; }
+    .dash-top h1 { font-size: 35px; letter-spacing: -1.5px; margin: 0 0 7px; }
+    .dash-top p { color: var(--muted); font-size: 13px; margin: 0; }
+    .dashboard-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 30px; }
+    .stat-card { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .stat-label { color: var(--muted); font-size: 11px; }
+    .stat-value { font: 800 29px Manrope, sans-serif; letter-spacing: -1px; margin: 10px 0 5px; }
+    .stat-note { color: #77916e; font-size: 10px; }
+    .dash-panel { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 23px; }
+    .dash-panel h2 { font: 700 17px Manrope, sans-serif; letter-spacing: -.4px; margin-bottom: 18px; }
+    .student-course { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-top: 1px solid #f0f2ee; }
+    .mini-art { width: 56px; height: 48px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 10px; background: #e6eedf; font-size: 21px; }
+    .student-course h3 { margin: 0 0 5px; font: 700 12px Manrope, sans-serif; }
+    .student-course small { color: var(--muted); font-size: 10px; }
+    .student-course .progress { margin: 0 0 0 auto; width: 105px; }
+    .admin-actions { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-top: 1px solid #f0f2ee; font-size: 12px; }
+    .admin-actions small { display: block; color: var(--muted); margin-top: 4px; font-size: 10px; }
+    .status { color: #567d4e; background: #edf5e9; border-radius: 99px; padding: 6px 9px; font-size: 9px; font-weight: 700; }
+    .student-list-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 15px; }
+    .student-list-heading h2 { margin: 0; }
+    .student-search { width: min(100%, 260px); border: 1px solid #dfe5df; border-radius: 8px; padding: 10px 12px; font-size: 11px; outline: none; }
+    .student-search:focus { border-color: #82a992; box-shadow: 0 0 0 3px rgba(36,92,75,.09); }
+    .table-scroll { overflow-x: auto; }
+    .student-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 11px; }
+    .student-table th { padding: 10px 12px; color: var(--muted); font-size: 9px; letter-spacing: .5px; text-transform: uppercase; border-bottom: 1px solid var(--line); }
+    .student-table td { padding: 13px 12px; border-bottom: 1px solid #f0f2ee; white-space: nowrap; }
+    .student-table tr:last-child td { border-bottom: 0; }
+    .student-name { font-weight: 700; color: var(--ink); }
+    .student-email { color: var(--muted); margin-top: 4px; font-size: 10px; }
+    .student-progress { display: flex; align-items: center; gap: 8px; }
+    .student-progress .progress { width: 64px; margin: 0; }
+    .student-count { color: var(--muted); font-size: 10px; margin: 0 0 12px; }
+    .student-empty { text-align: center; color: var(--muted); padding: 24px !important; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 850px) {
+      .shell { padding: 0 25px; }
+      nav { gap: 17px; }
+      .hero { gap: 20px; padding: 56px 0; }
+      .hero-art { min-height: 340px; }
+      .art-backdrop { height: 280px; }
+      .course-image { height: 145px; }
+      .portal-wrap { gap: 30px; }
+    }
+    @media (max-width: 650px) {
+      .shell { padding: 0 19px; }
+      header { height: auto; min-height: 70px; flex-wrap: wrap; gap: 10px; padding: 12px 0; }
+      nav { display: none; }
+      .brand { font-size: 13px; }
+      .brand-mark { width: 30px; height: 30px; }
+      .nav-actions { gap: 2px; }
+      .nav-actions .btn { padding: 10px 11px; font-size: 11px; }
+      main { min-height: calc(100vh - 70px); }
+      .hero { grid-template-columns: 1fr; gap: 0; padding: 47px 0 38px; }
+      h1 { font-size: 48px; letter-spacing: -2.7px; }
+      .hero-copy { font-size: 14px; }
+      .hero-art { min-height: 330px; }
+      .art-card { width: min(80%, 330px); }
+      .float-note { right: 2px; bottom: 15px; }
+      .float-icon { left: 2px; top: 3px; }
+      .trust-row { flex-wrap: wrap; gap: 17px 25px; justify-content: center; text-align: center; }
+      .trust-label { width: 100%; }
+      .section { padding: 47px 0; }
+      .section-heading { align-items: start; gap: 12px; }
+      .section-heading h2 { font-size: 25px; }
+      .section-heading .text-link { margin-top: 10px; white-space: nowrap; }
+      .course-grid { grid-template-columns: 1fr; gap: 13px; }
+      .course-image { height: 190px; }
+      .callout { padding: 28px 23px; display: block; margin: 10px 0 48px; }
+      .callout h2 { font-size: 23px; }
+      .callout .btn { margin-top: 19px; }
+      footer { gap: 12px; flex-direction: column; }
+      footer a { margin: 0 14px 0 0; }
+      .portal-wrap { min-height: auto; grid-template-columns: 1fr; gap: 28px; padding: 43px 0 55px; }
+      .portal-intro h1 { font-size: 39px; }
+      .portal-intro p { font-size: 13px; }
+      .login-card { padding: 25px 22px; }
+      .registration-mode { max-width: none; }
+      .registration-fields, .course-options { grid-template-columns: 1fr; }
+      .registration-success { padding: 24px 21px; }
+      .dashboard { padding: 35px 0 55px; }
+      .dash-top { align-items: start; gap: 10px; }
+      .dash-top h1 { font-size: 29px; }
+      .dashboard-grid { grid-template-columns: 1fr; gap: 10px; }
+      .stat-card { padding: 16px; }
+      .stat-value { font-size: 25px; }
+      .student-course .progress { width: 62px; }
+      .student-list-heading { align-items: stretch; flex-direction: column; }
+      .student-search { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a href="#" class="brand" data-page-link="home" aria-label="BENBERBET COMPUTER INSTITUTE home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 14.7 9.3 21.2 12l-6.5 2.7L12 21.2l-2.7-6.5L2.8 12l6.5-2.7L12 2.8Z" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="#245c4b"/></svg>
+        </span>
+        BENBERBET COMPUTER INSTITUTE
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#courses" data-page-link="home">Explore courses</a>
+        <a href="#about" data-page-link="home">Our approach</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-quiet" data-page-link="student">Student portal</button>
+        <button class="btn btn-primary" data-page-link="admin">Admin login <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="page active">
+        <div class="hero">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> A brighter way to learn</div>
+            <h1>Skills for a <span>brighter future.</span></h1>
+            <p class="hero-copy">Learn practical computer and ICT skills at BENBERBET COMPUTER INSTITUTE. Choose a course, build confidence, and create new opportunities.</p>
+            <div class="hero-buttons">
+              <button class="btn btn-primary" data-scroll="courses">Explore courses <span aria-hidden="true">→</span></button>
+              <button class="btn btn-outline" data-page-link="student">Visit student portal</button>
+            </div>
+            <div class="learners">
+              <span><strong>Choose your path.</strong> Learn at your own pace.</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="Featured course preview">
+            <div class="art-backdrop"></div>
+            <div class="float-icon" aria-hidden="true">✦</div>
+            <div class="art-card">
+              <div class="art-top"><strong>ICT TRAINING ACADEMY</strong><span>KEFFI</span></div>
+              <div class="course-art">
+                <svg viewBox="0 0 240 160" fill="none" aria-hidden="true">
+                  <circle cx="183" cy="39" r="19" fill="#F4D783"/>
+                  <path d="M0 123c35-31 60-25 91-4 30 20 57 19 84-5 24-22 44-27 65-10v56H0v-37Z" fill="#7DA58A"/>
+                  <path d="M0 139c34-20 62-19 92-1 35 21 66 8 91-7 22-13 40-12 57 1v28H0v-21Z" fill="#477A67"/>
+                  <path d="M72 113V72l35-27 35 27v41h-70Z" fill="#F8F3E9"/>
+                  <path d="M62 75l45-35 45 35-6 7-39-29-39 29-6-7Z" fill="#C77C58"/>
+                  <path d="M97 113V87h21v26" fill="#D9B58A"/>
+                  <rect x="79" y="81" width="12" height="12" rx="2" fill="#94B9A0"/>
+                  <rect x="124" y="81" width="12" height="12" rx="2" fill="#94B9A0"/>
+                </svg>
+              </div>
+              <div class="art-course-title">Choose what you want to learn</div>
+              <div class="art-meta"><span>Computer · Office · Web · Design</span><span>Apply online</span></div>
+            </div>
+            <div class="float-note"><strong>Learn · Create</strong>Opportunities start here.</div>
+          </div>
+        </div>
+        <div class="trust-row" id="about">
+          <span class="trust-label">BENBERBET COMPUTER INSTITUTE · Keffi, Nigeria</span>
+          <strong>ICT TRAINING ACADEMY</strong><strong>Learn · Create · Opportunities</strong><strong>Skills for a brighter future</strong>
+        </div>
+        <section class="section" style="padding-bottom:0">
+          <div class="section-heading">
+            <div><h2>More than an ICT academy</h2><p>Visit our digital services centre for everyday computer and media support.</p></div>
+          </div>
+          <p class="digital-services"><strong>Our services:</strong> Printing · Photocopying · Scanning · Typing/typesetting · Lamination · Document preparation · Video editing · Content creation · Other legitimate digital services.</p>
+        </section>
+        <section class="section" id="courses">
+          <div class="section-heading">
+            <div><h2>Build your digital skills</h2><p>Practical computer and ICT training for your next opportunity.</p></div>
+            <a class="text-link" href="#" data-page-link="student">Apply for training →</a>
+          </div>
+          <div class="course-grid">
+            <article class="course-card">
+              <div class="course-image one">
+                <span class="course-tag">FOUNDATION</span>
+                <svg viewBox="0 0 220 130" fill="none" aria-hidden="true"><circle cx="167" cy="35" r="19" fill="#F2CA79"/><path d="M0 101c34-24 56-23 89-3 29 18 54 14 76-5 21-19 36-19 55-4v41H0v-29Z" fill="#82A38B"/><path d="M65 103V65l35-27 35 27v38H65Z" fill="#F8F1E5"/><path d="m55 68 45-36 45 36-7 8-38-30-38 30-7-8Z" fill="#BD7957"/><path d="M91 103V78h19v25" fill="#D6B38B"/></svg>
+              </div>
+              <div class="course-details"><div class="course-meta"><span>ICT TRAINING</span><span class="rating">BEGINNER</span></div><h3>Basic Computer Appreciation</h3><div class="course-footer"><span>Computer fundamentals</span><span class="price">Enquire</span></div></div>
+            </article>
+            <article class="course-card">
+              <div class="course-image two">
+                <span class="course-tag">PRODUCTIVITY</span>
+                <svg viewBox="0 0 220 130" fill="none" aria-hidden="true"><circle cx="110" cy="66" r="47" fill="#E5B68F"/><path d="M64 71c0-32 19-53 47-53 27 0 46 20 46 52-13-10-25-15-45-15-17 0-34 7-48 16Z" fill="#455B4E"/><path d="M45 130c3-29 22-46 65-46s62 17 65 46H45Z" fill="#82978A"/><path d="M88 66h11M121 66h11" stroke="#39483F" stroke-width="4" stroke-linecap="round"/><path d="M98 82c7 5 15 5 22 0" stroke="#9D5E4E" stroke-width="3" stroke-linecap="round"/></svg>
+              </div>
+              <div class="course-details"><div class="course-meta"><span>OFFICE TOOLS</span><span class="rating">PRACTICAL</span></div><h3>Microsoft Word, Excel &amp; PowerPoint</h3><div class="course-footer"><span>Documents, spreadsheets, slides</span><span class="price">Enquire</span></div></div>
+            </article>
+            <article class="course-card">
+              <div class="course-image three">
+                <span class="course-tag">DESIGN &amp; DEVELOPMENT</span>
+                <svg viewBox="0 0 220 130" fill="none" aria-hidden="true"><rect x="49" y="19" width="122" height="91" rx="10" fill="#F8F8F2"/><rect x="65" y="36" width="55" height="6" rx="3" fill="#789383"/><rect x="65" y="51" width="86" height="5" rx="2.5" fill="#C2CEC4"/><rect x="65" y="63" width="75" height="5" rx="2.5" fill="#C2CEC4"/><rect x="65" y="75" width="82" height="5" rx="2.5" fill="#C2CEC4"/><path d="m64 93 17-11 13 6 22-18" stroke="#C17655" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="116" cy="70" r="4" fill="#C17655"/></svg>
+              </div>
+              <div class="course-details"><div class="course-meta"><span>CREATIVE &amp; TECH</span><span class="rating">BUILD SKILLS</span></div><h3>Graphic Design, Web &amp; Coding</h3><div class="course-footer"><span>Choose your learning path</span><span class="price">Enquire</span></div></div>
+            </article>
+          </div>
+        </section>
+        <div class="callout">
+          <div><h2>Start your ICT training journey.</h2><p>Choose your courses and register online with BENBERBET COMPUTER INSTITUTE.</p></div>
+          <button class="btn" data-page-link="student">Apply for training <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section id="student" class="page">
+        <div class="portal-wrap" id="student-login">
+          <div class="portal-intro">
+            <div class="eyebrow"><span class="dot"></span> Your learning, in one place</div>
+            <h1>Learn skills for a brighter future.</h1>
+            <p>Register for practical computer and ICT training at BENBERBET COMPUTER INSTITUTE. Choose the courses you want to learn and submit your application online.</p>
+            <div class="portal-bullets"><span><i class="check">✓</i> Choose one or more ICT courses</span><span><i class="check">✓</i> Add parent or guardian details</span><span><i class="check">✓</i> Print a consent form for signing</span></div>
+            <div class="institute-contact"><strong>BENBERBET COMPUTER INSTITUTE</strong><span>Shop 17, Elmenka Plaza, Tudun Amama, Kaduna Road, Keffi</span><a href="mailto:benberbetstar01@gmail.com">benberbetstar01@gmail.com</a></div>
+          </div>
+          <form class="login-card" data-login="student" data-login-mode="signin">
+            <h2 id="student-form-title">Student portal</h2>
+            <p id="student-form-description">Sign in to continue your learning journey.</p>
+            <div class="field"><label for="student-email">Email address</label><input id="student-email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+            <div id="student-registration-fields" class="hidden">
+              <div class="registration-fields">
+                <div class="field"><label for="student-name">Student full name</label><input id="student-name" type="text" placeholder="First and last name" autocomplete="name"></div>
+                <div class="field"><label for="student-phone">Student phone number</label><input id="student-phone" type="tel" placeholder="+234..." autocomplete="tel"></div>
+                <div class="field" style="grid-column:1/-1"><label for="student-address">Home address</label><textarea id="student-address" placeholder="House number, street, town/city" autocomplete="street-address"></textarea></div>
+                <div class="field"><label for="guardian-name">Parent or guardian full name</label><input id="guardian-name" type="text" placeholder="Parent or guardian name"></div>
+                <div class="field"><label for="guardian-relationship">Relationship to student</label><input id="guardian-relationship" type="text" placeholder="e.g. Mother, Father, Guardian"></div>
+                <div class="field"><label for="guardian-phone">Parent or guardian phone</label><input id="guardian-phone" type="tel" placeholder="+234..." autocomplete="tel"></div>
+                <div class="field"><label for="other-course">Other ICT course (if selected)</label><input id="other-course" type="text" placeholder="Enter the course you have in mind"></div>
+              </div>
+              <fieldset class="course-select">
+                <legend>Choose the course(s) you want to learn</legend>
+                <div class="course-options">
+                  <label class="course-option"><input type="checkbox" name="selected-course" value="Basic Computer Appreciation">Basic Computer Appreciation</label>
+                  <label class="course-option"><input type="checkbox" name="selected-course" value="Microsoft Word">Microsoft Word</label>
+                  <label class="course-option"><input type="checkbox" name="selected-course" value="Excel">Excel</label>
+                  <label class="course-option"><input type="checkbox" name="selected-course" value="PowerPoint">PowerPoint</label>
+                  <label class="course-option"><input type="checkbox" name="selected-course" value="Internet & Email">Internet &amp; Email</label>
+                  <label class="course-option"><input type="checkbox" name="selected-course" value="Graphic Design">Graphic Design</label>
+                  <label class="course-option"><input type="checkbox" name="selected-course" value="Web Design">Web Design</label>
+                  <label class="course-option"><input type="checkbox" name="selected-course" value="Web Development">Web Development</label>
+                  <label class="course-option"><input type="checkbox" name="selected-course" value="Basic Coding">Basic Coding</label>
+                  <label class="course-option"><input id="other-course-check" type="checkbox" name="selected-course" value="Other ICT courses">Other ICT courses</label>
+                </div>
+                <span class="field-hint">Select at least one course. You may choose more than one.</span>
+              </fieldset>
+              <label class="course-option" style="margin:0 0 16px"><input id="registration-acknowledge" type="checkbox">I understand this is a course application and that my parent/guardian must sign the printed consent form.</label>
+            </div>
+            <div class="field"><label id="student-password-label" for="student-password">Password</label><input id="student-password" type="password" placeholder="Enter your password" autocomplete="current-password" required><span id="student-password-hint" class="field-hint hidden">Use at least 8 characters.</span></div>
+            <div class="form-row"><label class="remember"><input type="checkbox"> Remember me</label><a href="#" data-auth-action="reset">Forgot password?</a></div>
+            <button type="submit" class="btn btn-primary login-submit">Sign in to your portal <span aria-hidden="true">→</span></button>
+            <div id="student-message" class="message" role="status"></div>
+            <p class="login-foot" id="student-auth-toggle">New student? <a href="#" data-auth-action="signup">Apply for ICT training</a></p>
+          </form>
+          <section id="registration-success" class="registration-success hidden" aria-live="polite">
+            <div class="eyebrow"><span class="dot"></span> Application received</div>
+            <h2>Thank you for registering.</h2>
+            <p id="registration-success-message">Your application has been submitted to BENBERBET COMPUTER INSTITUTE. Print the parent/guardian consent form, have it signed, and return it to the institute.</p>
+            <div class="success-actions">
+              <button type="button" class="btn btn-primary" id="print-guardian-form">Print / Save guardian form as PDF</button>
+              <button type="button" class="btn btn-outline" id="registration-continue">Continue to student portal</button>
+            </div>
+          </section>
+        </div>
+        <div id="student-dashboard" class="dashboard hidden">
+          <div class="dash-top"><div><h1>Keep that momentum going.</h1><p id="student-greeting">Here's your learning at a glance.</p></div><div class="dash-actions"><button type="button" class="btn btn-outline hidden" id="student-print-guardian">Print guardian form</button><button class="btn btn-outline" data-logout="student">Sign out</button></div></div>
+          <div class="dashboard-grid">
+            <div class="stat-card"><div class="stat-label">Courses in progress</div><div class="stat-value" id="student-course-total">0</div><div class="stat-note">Your active enrollments</div></div>
+            <div class="stat-card"><div class="stat-label">Learning hours</div><div class="stat-value">—</div><div class="stat-note">Not tracked yet</div></div>
+            <div class="stat-card"><div class="stat-label">Lessons completed</div><div class="stat-value">—</div><div class="stat-note">Not tracked yet</div></div>
+          </div>
+          <div class="dash-panel"><h2>Your courses</h2>
+            <div id="student-course-rows"><p class="student-count">Loading your enrollments…</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin" class="page">
+        <div class="portal-wrap" id="admin-login">
+          <div class="portal-intro">
+            <div class="admin-badge"><span class="dot"></span> Staff access</div>
+            <h1>Make learning happen.</h1>
+            <p>Welcome to the BENBERBET COMPUTER INSTITUTE administration portal. Sign in to review student registrations and manage ICT training.</p>
+            <div class="portal-bullets"><span><i class="check">✓</i> Manage courses and learning content</span><span><i class="check">✓</i> Support student journeys</span><span><i class="check">✓</i> Review academy activity</span></div>
+          </div>
+          <form class="login-card" data-login="admin">
+            <div class="admin-badge"><span class="dot"></span> Administrator</div>
+            <h2>Admin login</h2>
+            <p>Authorized staff only. Sign in with your admin account.</p>
+            <div class="field"><label for="admin-email">Work email</label><input id="admin-email" type="email" placeholder="name@yourcompany.com" autocomplete="username" required></div>
+            <div class="field"><label for="admin-password">Password</label><input id="admin-password" type="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+            <div class="form-row"><label class="remember"><input type="checkbox"> Remember me</label><a href="#" data-message="admin-message">Need help?</a></div>
+            <button type="submit" class="btn btn-primary login-submit">Sign in to admin <span aria-hidden="true">→</span></button>
+            <div id="admin-message" class="message" role="status"></div>
+            <p class="login-foot">Admin accounts are created by an administrator.</p>
+            <p class="login-foot"><a href="#" data-page-link="home">← Back to BENBERBET COMPUTER INSTITUTE</a></p>
+          </form>
+        </div>
+        <div id="admin-dashboard" class="dashboard hidden">
+          <div class="dash-top"><div><div class="admin-badge"><span class="dot"></span> Administration</div><h1>Institute overview</h1><p id="admin-greeting">Welcome to the BENBERBET COMPUTER INSTITUTE admin workspace.</p></div><button class="btn btn-outline" data-logout="admin">Sign out</button></div>
+          <div class="dashboard-grid">
+            <div class="stat-card"><div class="stat-label">Student registrations</div><div class="stat-value" id="admin-student-total">0</div><div class="stat-note">Submitted to the institute</div></div>
+            <div class="stat-card"><div class="stat-label">Course options selected</div><div class="stat-value" id="admin-course-total">0</div><div class="stat-note">Unique course choices</div></div>
+            <div class="stat-card"><div class="stat-label">Course selections</div><div class="stat-value" id="admin-enrollment-total">0</div><div class="stat-note">Across student applications</div></div>
+          </div>
+          <div class="dash-panel" style="margin-bottom:20px">
+            <div class="student-list-heading"><h2>Student records</h2><input id="student-search" class="student-search" type="search" placeholder="Search name, email, or course" aria-label="Search student records"></div>
+            <p id="student-record-count" class="student-count" aria-live="polite"></p>
+            <div class="table-scroll">
+              <table class="student-table">
+                <thead><tr><th>Student</th><th>Selected course(s)</th><th>Parent / guardian</th><th>Contact</th><th>Submitted</th></tr></thead>
+                <tbody id="student-record-rows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dash-panel"><h2>Workspace</h2>
+            <div class="admin-actions"><div><strong>ICT training</strong><small>Computer appreciation, office tools, internet, design, web and coding</small></div><span class="status">10 options</span></div>
+            <div class="admin-actions"><div><strong>Student community</strong><small>Review registered students and enrollments above</small></div><span class="status">Connected</span></div>
+            <div class="admin-actions"><div><strong>Digital services centre</strong><small>Printing, photocopying, scanning, typing, lamination, video and content services</small></div><span class="status">Open</span></div>
+          </div>
+          <p style="font-size:10px;color:var(--muted);margin:14px 2px 0">Student records are protected by Supabase row-level security.</p>
+        </div>
+      </section>
+    </main>
+    <footer><div class="footer-contact"><strong>BENBERBET COMPUTER INSTITUTE</strong><span>Shop 17, Elmenka Plaza, Tudun Amama, Kaduna Road, Keffi</span><a href="mailto:benberbetstar01@gmail.com">benberbetstar01@gmail.com</a><span>Digital services: printing, photocopying, scanning, typing/typesetting, lamination, document preparation, video editing and content creation.</span></div><span><a href="#" data-page-link="student">Student registration</a><a href="#" data-page-link="admin">Admin login</a></span></footer>
+  </div>
+  <section id="guardian-document" class="print-document" aria-hidden="true">
+    <div class="print-header">
+      <h1>BENBERBET COMPUTER INSTITUTE</h1>
+      <div class="print-address">Shop 17, Elmenka Plaza, Tudun Amama, Kaduna Road, Keffi</div>
+      <div class="print-address">Email: benberbetstar01@gmail.com</div>
+      <div class="print-address"><strong>Learn · Create · Opportunities</strong></div>
+    </div>
+    <div class="print-title">Parent / Guardian Consent &amp; Undertaking Form</div>
+    <div class="print-details">
+      <div class="print-detail"><strong>Student full name</strong><span id="print-student-name"></span></div>
+      <div class="print-detail"><strong>Student email</strong><span id="print-student-email"></span></div>
+      <div class="print-detail"><strong>Student phone</strong><span id="print-student-phone"></span></div>
+      <div class="print-detail"><strong>Home address</strong><span id="print-student-address"></span></div>
+      <div class="print-detail"><strong>Parent / guardian name</strong><span id="print-guardian-name"></span></div>
+      <div class="print-detail"><strong>Relationship to student</strong><span id="print-guardian-relationship"></span></div>
+      <div class="print-detail"><strong>Parent / guardian phone</strong><span id="print-guardian-phone"></span></div>
+      <div class="print-detail"><strong>Registration date</strong><span id="print-registration-date"></span></div>
+    </div>
+    <h3>Selected ICT course(s)</h3>
+    <ul class="print-courses" id="print-selected-courses"></ul>
+    <div class="print-declaration">
+      <strong>Parent / Guardian Declaration</strong>
+      <p>I confirm that the information provided above is accurate. I give permission for the named student to register for and participate in the selected training at BENBERBET COMPUTER INSTITUTE. I understand that this form records the student's course request and that the institute will provide further information about the training schedule and any applicable fees.</p>
+      <p>I will support the student's attendance and conduct during the training. I understand that this signed form must be returned to the institute for the registration record.</p>
+      <p>Parent / Guardian comments (optional): __________________________________________________________</p>
+      <p>____________________________________________________________________________________________</p>
+    </div>
+    <div class="print-signatures">
+      <div class="signature-line">Parent / Guardian signature</div>
+      <div class="signature-line">Date</div>
+      <div class="signature-line">Student signature</div>
+      <div class="signature-line">Institute representative</div>
+    </div>
+    <div class="print-note">Please print, complete the signatures, and return this form to BENBERBET COMPUTER INSTITUTE, Shop 17, Elmenka Plaza, Tudun Amama, Kaduna Road, Keffi.</div>
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://ybfwtuwkaaqvgcmjcgtj.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_CV5hgk05EobbjdSxAeETbA_BK4k0MSx";
+    const authClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    let studentRecords = [];
+    let studentSearch = "";
+    let pendingRegistrationUser = null;
+    let submittedRegistration = null;
+
+    const showMessage = (id, text) => {
+      const message = document.getElementById(id);
+      message.textContent = text;
+      message.classList.add("visible");
+    };
+
+    const clearMessage = (id) => {
+      const message = document.getElementById(id);
+      message.textContent = "";
+      message.classList.remove("visible");
+    };
+
+    const formatDate = (value) => value
+      ? new Intl.DateTimeFormat(undefined, { year: "numeric", month: "short", day: "numeric" }).format(new Date(value))
+      : "—";
+
+    const setStudentMode = (mode) => {
+      const form = document.querySelector('[data-login="student"]');
+      const isSignup = mode === "signup";
+      form.dataset.loginMode = mode;
+      document.getElementById("student-registration-fields").classList.toggle("hidden", !isSignup);
+      ["student-name", "student-phone", "student-address", "guardian-name", "guardian-relationship", "guardian-phone"]
+        .forEach((id) => { document.getElementById(id).required = isSignup; });
+      document.getElementById("registration-acknowledge").required = isSignup;
+      document.getElementById("other-course").required =
+        isSignup && document.getElementById("other-course-check").checked;
+      document.getElementById("student-password").minLength = isSignup ? 8 : 0;
+      document.getElementById("student-password").autocomplete = isSignup ? "new-password" : "current-password";
+      document.getElementById("student-form-title").textContent = isSignup ? "Student registration" : "Student portal";
+      document.getElementById("student-form-description").textContent = isSignup
+        ? "Complete your details and select the ICT course(s) you want to learn."
+        : "Sign in to continue your learning journey.";
+      document.getElementById("student-password-label").textContent = isSignup ? "Create password" : "Password";
+      document.getElementById("student-password-hint").classList.toggle("hidden", !isSignup);
+      form.querySelector(".remember").parentElement.classList.toggle("hidden", isSignup);
+      document.getElementById("registration-success").classList.add("hidden");
+      form.classList.remove("hidden");
+      form.classList.toggle("registration-mode", isSignup);
+      form.querySelector(".login-submit").innerHTML = isSignup
+        ? "Submit registration <span aria-hidden=\"true\">→</span>"
+        : "Sign in to your portal <span aria-hidden=\"true\">→</span>";
+      document.getElementById("student-auth-toggle").innerHTML = isSignup
+        ? 'Already registered? <a href="#" data-auth-action="signin">Sign in</a>'
+        : 'New student? <a href="#" data-auth-action="signup">Apply for ICT training</a>';
+      clearMessage("student-message");
+    };
+
+    const showPage = (pageName) => {
+      document.querySelectorAll(".page").forEach((page) => page.classList.toggle("active", page.id === pageName));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      history.replaceState(null, "", pageName === "home" ? location.pathname : `#${pageName}`);
+    };
+
+    const renderStudentRecords = (query = studentSearch) => {
+      studentSearch = query;
+      const normalizedQuery = query.trim().toLowerCase();
+      const filteredRecords = studentRecords.filter((student) =>
+        [student.name, student.email, student.address, student.courses, student.guardian, student.relationship, student.phone, student.guardianPhone]
+          .some((value) => value.toLowerCase().includes(normalizedQuery))
+      );
+      const rows = document.getElementById("student-record-rows");
+      rows.replaceChildren();
+      document.getElementById("student-record-count").textContent =
+        `Showing ${filteredRecords.length} of ${studentRecords.length} student registrations`;
+      if (!filteredRecords.length) {
+        const row = rows.insertRow();
+        const cell = row.insertCell();
+        cell.colSpan = 5;
+        cell.className = "student-empty";
+        cell.textContent = normalizedQuery ? "No registrations match that search." : "No student registrations found.";
+        return;
+      }
+
+      filteredRecords.forEach((student) => {
+        const row = rows.insertRow();
+        const identityCell = row.insertCell();
+        const name = document.createElement("div");
+        name.className = "student-name";
+        name.textContent = student.name;
+        const email = document.createElement("div");
+        email.className = "student-email";
+        email.textContent = student.email;
+        const address = document.createElement("div");
+        address.className = "student-email";
+        address.textContent = student.address;
+        identityCell.append(name, email, address);
+        row.insertCell().textContent = student.courses;
+
+        const guardianCell = row.insertCell();
+        const guardianName = document.createElement("div");
+        guardianName.className = "student-name";
+        guardianName.textContent = student.guardian;
+        const relationship = document.createElement("div");
+        relationship.className = "student-email";
+        relationship.textContent = student.relationship;
+        guardianCell.append(guardianName, relationship);
+
+        const phoneCell = row.insertCell();
+        const studentPhone = document.createElement("div");
+        studentPhone.textContent = student.phone;
+        const guardianPhone = document.createElement("div");
+        guardianPhone.className = "student-email";
+        guardianPhone.textContent = student.guardianPhone;
+        phoneCell.append(studentPhone, guardianPhone);
+        row.insertCell().textContent = formatDate(student.joined);
+      });
+    };
+
+    const renderGuardianDocument = (payload) => {
+      const printValues = {
+        "print-student-name": payload.fullName,
+        "print-student-email": payload.email,
+        "print-student-phone": payload.phone,
+        "print-student-address": payload.address,
+        "print-guardian-name": payload.guardianName,
+        "print-guardian-relationship": payload.guardianRelationship,
+        "print-guardian-phone": payload.guardianPhone,
+        "print-registration-date": formatDate(payload.submittedAt || new Date().toISOString())
+      };
+      Object.entries(printValues).forEach(([id, value]) => {
+        document.getElementById(id).textContent = value || "—";
+      });
+      const courseList = document.getElementById("print-selected-courses");
+      courseList.replaceChildren();
+      payload.selectedCourses.forEach((course) => {
+        const item = document.createElement("li");
+        item.textContent = course === "Other ICT courses" && payload.otherCourse
+          ? `Other ICT course: ${payload.otherCourse}`
+          : course;
+        courseList.append(item);
+      });
+      document.getElementById("guardian-document").setAttribute("aria-hidden", "false");
+    };
+
+    const showRegistrationComplete = (user, payload, confirmationRequired) => {
+      pendingRegistrationUser = user;
+      submittedRegistration = payload;
+      document.getElementById("student-login").querySelector('[data-login="student"]').classList.add("hidden");
+      document.getElementById("registration-success").classList.remove("hidden");
+      document.getElementById("registration-success-message").textContent = confirmationRequired
+        ? "Your application has been submitted to BENBERBET COMPUTER INSTITUTE. Check your email to confirm your account, then print the parent/guardian consent form, have it signed, and return it to the institute."
+        : "Your application has been submitted to BENBERBET COMPUTER INSTITUTE. Print the parent/guardian consent form, have it signed, and return it to the institute.";
+      renderGuardianDocument(payload);
+    };
+
+    const fetchProfile = async (userId) => {
+      const { data, error } = await authClient
+        .from("profiles")
+        .select("id, full_name, email, role, created_at")
+        .eq("id", userId)
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error("Your account profile is missing. Run the Supabase setup SQL, then try again.");
+      return data;
+    };
+
+    const loadStudentDashboard = async (user, profile) => {
+      const { data: enrollments, error } = await authClient
+        .from("student_enrollments")
+        .select("course_title, progress_percent, enrolled_at")
+        .eq("student_id", user.id)
+        .order("enrolled_at", { ascending: false });
+      if (error) throw error;
+      const { data: registration, error: registrationError } = await authClient
+        .from("student_registrations")
+        .select("full_name, email, phone, home_address, guardian_name, guardian_relationship, guardian_phone, selected_courses, other_course, submitted_at")
+        .eq("student_id", user.id)
+        .maybeSingle();
+      if (registrationError) throw registrationError;
+      const printButton = document.getElementById("student-print-guardian");
+      printButton.classList.toggle("hidden", !registration);
+      if (registration) {
+        renderGuardianDocument({
+          fullName: registration.full_name,
+          email: registration.email,
+          phone: registration.phone,
+          address: registration.home_address,
+          guardianName: registration.guardian_name,
+          guardianRelationship: registration.guardian_relationship,
+          guardianPhone: registration.guardian_phone,
+          selectedCourses: registration.selected_courses,
+          otherCourse: registration.other_course,
+          submittedAt: registration.submitted_at
+        });
+      }
+
+      document.getElementById("student-greeting").textContent =
+        `Welcome, ${profile.full_name || user.email}. Here's your learning at a glance.`;
+      document.getElementById("student-course-total").textContent =
+        String(enrollments.filter((entry) => entry.progress_percent < 100).length);
+      const container = document.getElementById("student-course-rows");
+      container.replaceChildren();
+      if (!enrollments.length) {
+        const empty = document.createElement("p");
+        empty.className = "student-count";
+        empty.textContent = "No courses assigned yet. Your courses will appear here when you're enrolled.";
+        container.append(empty);
+      } else {
+        enrollments.forEach((enrollment, index) => {
+          const item = document.createElement("div");
+          item.className = "student-course";
+          const icon = document.createElement("div");
+          icon.className = "mini-art";
+          icon.textContent = ["✦", "☼", "↗"][index % 3];
+          const details = document.createElement("div");
+          const title = document.createElement("h3");
+          title.textContent = enrollment.course_title;
+          const caption = document.createElement("small");
+          caption.textContent = `${enrollment.progress_percent}% complete · Enrolled ${formatDate(enrollment.enrolled_at)}`;
+          details.append(title, caption);
+          const bar = document.createElement("div");
+          bar.className = "progress";
+          const fill = document.createElement("span");
+          fill.style.width = `${enrollment.progress_percent}%`;
+          bar.append(fill);
+          item.append(icon, details, bar);
+          container.append(item);
+        });
+      }
+    };
+
+    const loadAdminDashboard = async () => {
+      const { data: registrations, error } = await authClient
+        .from("student_registrations")
+        .select("student_id, full_name, email, phone, home_address, guardian_name, guardian_relationship, guardian_phone, selected_courses, other_course, submitted_at")
+        .order("submitted_at", { ascending: false });
+      if (error) throw error;
+
+      studentRecords = registrations.map((registration) => ({
+        name: registration.full_name,
+        email: registration.email,
+        phone: registration.phone,
+        address: registration.home_address,
+        guardian: registration.guardian_name,
+        relationship: registration.guardian_relationship,
+        guardianPhone: registration.guardian_phone,
+        courses: [
+          ...registration.selected_courses.filter((course) => course !== "Other ICT courses"),
+          ...(registration.other_course ? [`Other ICT course: ${registration.other_course}`] : [])
+        ].join(", "),
+        joined: registration.submitted_at
+      }));
+      document.getElementById("admin-student-total").textContent = String(registrations.length);
+      document.getElementById("admin-course-total").textContent = String(
+        new Set(registrations.flatMap((registration) => registration.selected_courses)).size
+      );
+      document.getElementById("admin-enrollment-total").textContent =
+        String(registrations.reduce((total, registration) => total + registration.selected_courses.length, 0));
+      renderStudentRecords();
+    };
+
+    const enterDashboard = async (user, expectedRole) => {
+      const profile = await fetchProfile(user.id);
+      if (profile.role !== expectedRole) {
+        await authClient.auth.signOut();
+        throw new Error(`This account does not have ${expectedRole} access.`);
+      }
+      if (expectedRole === "student") {
+        await loadStudentDashboard(user, profile);
+      } else {
+        await loadAdminDashboard();
+        document.getElementById("admin-greeting").textContent =
+          `Welcome, ${profile.full_name || user.email}.`;
+      }
+      document.getElementById(`${expectedRole}-login`).classList.add("hidden");
+      document.getElementById(`${expectedRole}-dashboard`).classList.remove("hidden");
+      showPage(expectedRole);
+    };
+
+    const setFormBusy = (form, busy) => {
+      const button = form.querySelector('[type="submit"]');
+      button.disabled = busy;
+      button.style.opacity = busy ? ".7" : "";
+    };
+
+    const displayAuthError = (role, error) => {
+      const message = !authClient
+        ? "Could not load Supabase. Check your internet connection and reload the page."
+        : error.message || "Sign-in failed. Please try again.";
+      showMessage(`${role}-message`, message);
+    };
+
+    document.getElementById("student-search").addEventListener("input", (event) => {
+      renderStudentRecords(event.target.value);
+    });
+
+    document.getElementById("other-course-check").addEventListener("change", (event) => {
+      document.getElementById("other-course").required = event.target.checked;
+    });
+
+    document.getElementById("print-guardian-form").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("student-print-guardian").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("registration-continue").addEventListener("click", async () => {
+      if (pendingRegistrationUser) {
+        try {
+          await enterDashboard(pendingRegistrationUser, "student");
+          document.getElementById("registration-success").classList.add("hidden");
+        } catch (error) {
+          displayAuthError("student", error);
+        }
+        return;
+      }
+
+      document.getElementById("registration-success").classList.add("hidden");
+      setStudentMode("signin");
+      document.getElementById("student-email").value = submittedRegistration?.email || "";
+      showMessage("student-message", "Confirm your email using the link we sent, then sign in here.");
+    });
+
+    document.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      const pageLink = target.closest("[data-page-link]");
+      if (pageLink) {
+        event.preventDefault();
+        showPage(pageLink.dataset.pageLink);
+        return;
+      }
+
+      const scrollLink = target.closest("[data-scroll]");
+      if (scrollLink) {
+        document.getElementById(scrollLink.dataset.scroll).scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const authAction = target.closest("[data-auth-action]");
+      if (authAction) {
+        event.preventDefault();
+        const action = authAction.dataset.authAction;
+        if (action === "signup" || action === "signin") setStudentMode(action);
+        if (action === "reset") {
+          const email = document.getElementById("student-email").value.trim();
+          if (!email) {
+            showMessage("student-message", "Enter your email address first, then choose Forgot password.");
+            return;
+          }
+          if (!authClient) {
+            displayAuthError("student", new Error("Supabase client is unavailable."));
+            return;
+          }
+          authClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.href.split("#")[0] })
+            .then(({ error }) => {
+              if (error) throw error;
+              showMessage("student-message", "If an account exists for that email, a password reset link is on its way.");
+            })
+            .catch((error) => displayAuthError("student", error));
+        }
+        return;
+      }
+
+      const logoutButton = target.closest("[data-logout]");
+      if (logoutButton) {
+        const role = logoutButton.dataset.logout;
+        if (!authClient) return;
+        authClient.auth.signOut().then(({ error }) => {
+          if (error) throw error;
+          document.getElementById(`${role}-dashboard`).classList.add("hidden");
+          document.getElementById(`${role}-login`).classList.remove("hidden");
+          document.querySelector(`[data-login="${role}"]`).reset();
+          if (role === "student") {
+            pendingRegistrationUser = null;
+            setStudentMode("signin");
+          }
+        }).catch((error) => displayAuthError(role, error));
+      }
+    });
+
+    document.querySelectorAll("[data-login]").forEach((form) => {
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const role = form.dataset.login;
+        const email = form.querySelector('input[type="email"]').value.trim();
+        const password = form.querySelector('input[type="password"]').value;
+        const isSignup = role === "student" && form.dataset.loginMode === "signup";
+        clearMessage(`${role}-message`);
+        if (!authClient) {
+          displayAuthError(role, new Error("Supabase client is unavailable."));
+          return;
+        }
+
+        let registrationPayload = null;
+        if (isSignup) {
+          const selectedCourses = [...form.querySelectorAll('input[name="selected-course"]:checked')]
+            .map((input) => input.value);
+          if (!selectedCourses.length) {
+            showMessage("student-message", "Choose at least one ICT course before submitting.");
+            form.querySelector('input[name="selected-course"]').focus();
+            return;
+          }
+          const otherCourse = document.getElementById("other-course").value.trim();
+          if (selectedCourses.includes("Other ICT courses") && !otherCourse) {
+            document.getElementById("other-course").focus();
+            showMessage("student-message", "Please name the other ICT course you want to learn.");
+            return;
+          }
+          registrationPayload = {
+            fullName: document.getElementById("student-name").value.trim(),
+            email,
+            phone: document.getElementById("student-phone").value.trim(),
+            address: document.getElementById("student-address").value.trim(),
+            guardianName: document.getElementById("guardian-name").value.trim(),
+            guardianRelationship: document.getElementById("guardian-relationship").value.trim(),
+            guardianPhone: document.getElementById("guardian-phone").value.trim(),
+            selectedCourses,
+            otherCourse
+          };
+        }
+
+        setFormBusy(form, true);
+        try {
+          if (isSignup) {
+            const { data, error } = await authClient.auth.signUp({
+              email,
+              password,
+              options: {
+                data: {
+                  full_name: registrationPayload.fullName,
+                  phone: registrationPayload.phone,
+                  home_address: registrationPayload.address,
+                  guardian_name: registrationPayload.guardianName,
+                  guardian_relationship: registrationPayload.guardianRelationship,
+                  guardian_phone: registrationPayload.guardianPhone,
+                  selected_courses: registrationPayload.selectedCourses,
+                  other_course: registrationPayload.otherCourse
+                }
+              }
+            });
+            if (error) throw error;
+            if (!data.user) throw new Error("Account was not returned by Supabase. Please try again.");
+            showRegistrationComplete(data.user, registrationPayload, !data.session);
+          } else {
+            const { data, error } = await authClient.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+            await enterDashboard(data.user, role);
+          }
+        } catch (error) {
+          displayAuthError(role, error);
+        } finally {
+          setFormBusy(form, false);
+        }
+      });
+    });
+
+    if (authClient) {
+      authClient.auth.onAuthStateChange((event, session) => {
+        if (event === "INITIAL_SESSION" && session) {
+          setTimeout(async () => {
+            try {
+              const profile = await fetchProfile(session.user.id);
+              if (profile.role === "student" || profile.role === "admin") {
+                await enterDashboard(session.user, profile.role);
+              }
+            } catch (error) {
+              console.error("Could not restore the Supabase session.", error);
+            }
+          }, 0);
+        }
+        if (event === "SIGNED_OUT") {
+          ["student", "admin"].forEach((role) => {
+            document.getElementById(`${role}-dashboard`).classList.add("hidden");
+            document.getElementById(`${role}-login`).classList.remove("hidden");
+          });
+        }
+      });
+    }
+
+    setStudentMode("signin");
+
+    const initialPage = location.hash.slice(1);
+    if (initialPage === "student" || initialPage === "admin") showPage(initialPage);
+  </script>
+</body>
+</html>
