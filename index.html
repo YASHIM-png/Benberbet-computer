@@ -702,23 +702,19 @@
       return data;
     };
 
-       const loadStudentDashboard = async (user, profile) => {
-      const [{ data: enrollments, error: enrollError }, { data: registration, error: registrationError }] = await Promise.all([
-        authClient
-          .from("student_enrollments")
-          .select("id, course_title, progress_percent, status, completed_at, remarks, enrolled_at")
-          .eq("student_id", user.id)
-          .order("enrolled_at", { ascending: true }),
-        authClient
-          .from("student_registrations")
-          .select("full_name, email, phone, home_address, guardian_name, guardian_relationship, guardian_phone, selected_courses, other_course, admission_status, admitted_at, submitted_at")
-          .eq("student_id", user.id)
-          .maybeSingle()
-      ]);
-
-      if (enrollError) throw enrollError;
+    const loadStudentDashboard = async (user, profile) => {
+      const { data: enrollments, error } = await authClient
+        .from("student_enrollments")
+        .select("course_title, progress_percent, enrolled_at")
+        .eq("student_id", user.id)
+        .order("enrolled_at", { ascending: false });
+      if (error) throw error;
+      const { data: registration, error: registrationError } = await authClient
+        .from("student_registrations")
+        .select("full_name, email, phone, home_address, guardian_name, guardian_relationship, guardian_phone, selected_courses, other_course, submitted_at")
+        .eq("student_id", user.id)
+        .maybeSingle();
       if (registrationError) throw registrationError;
-
       const printButton = document.getElementById("student-print-guardian");
       printButton.classList.toggle("hidden", !registration);
       if (registration) {
@@ -736,39 +732,19 @@
         });
       }
 
-      // 1. Show Admission Status Badge in Student Greeting
-      const isAdmitted = registration?.admission_status === "admitted";
-      const greetingEl = document.getElementById("student-greeting");
-      greetingEl.innerHTML = `Welcome, ${profile.full_name || user.email}. Here's your learning at a glance. ` +
-        (isAdmitted
-          ? `<span style="display:inline-block;margin-left:8px;padding:4px 10px;border-radius:99px;background:#e9f1e8;color:#245c4b;font-weight:800;font-size:11px;">✓ ADMITTED</span>`
-          : `<span style="display:inline-block;margin-left:8px;padding:4px 10px;border-radius:99px;background:#f7f1df;color:#725d31;font-weight:800;font-size:11px;">⏳ ADMISSION PENDING</span>`);
-
-      // 2. Split Active Courses vs Courses Covered (100%)
-      const activeCourses = enrollments.filter((entry) => entry.progress_percent < 100);
-      const coveredCourses = enrollments.filter((entry) => entry.progress_percent === 100);
-
-      document.getElementById("student-course-total").textContent = String(activeCourses.length);
-
+      document.getElementById("student-greeting").textContent =
+        `Welcome, ${profile.full_name || user.email}. Here's your learning at a glance.`;
+      document.getElementById("student-course-total").textContent =
+        String(enrollments.filter((entry) => entry.progress_percent < 100).length);
       const container = document.getElementById("student-course-rows");
       container.replaceChildren();
-
       if (!enrollments.length) {
         const empty = document.createElement("p");
         empty.className = "student-count";
         empty.textContent = "No courses assigned yet. Your courses will appear here when you're enrolled.";
         container.append(empty);
-        return;
-      }
-
-      // Render Active / In-Progress Courses
-      if (activeCourses.length) {
-        const activeHeading = document.createElement("p");
-        activeHeading.style.cssText = "font-size:11px;font-weight:700;color:#53615b;text-transform:uppercase;letter-spacing:.6px;margin:6px 0 8px;";
-        activeHeading.textContent = `Current Learning Progress (${activeCourses.length})`;
-        container.append(activeHeading);
-
-        activeCourses.forEach((enrollment, index) => {
+      } else {
+        enrollments.forEach((enrollment, index) => {
           const item = document.createElement("div");
           item.className = "student-course";
           const icon = document.createElement("div");
@@ -778,8 +754,7 @@
           const title = document.createElement("h3");
           title.textContent = enrollment.course_title;
           const caption = document.createElement("small");
-          caption.textContent = `${enrollment.progress_percent}% complete · Enrolled ${formatDate(enrollment.enrolled_at)}` +
-            (enrollment.remarks ? ` · Note: ${enrollment.remarks}` : "");
+          caption.textContent = `${enrollment.progress_percent}% complete · Enrolled ${formatDate(enrollment.enrolled_at)}`;
           details.append(title, caption);
           const bar = document.createElement("div");
           bar.className = "progress";
@@ -790,57 +765,16 @@
           container.append(item);
         });
       }
-
-      // Render Courses Covered (100% Completed)
-      if (coveredCourses.length) {
-        const coveredHeading = document.createElement("p");
-        coveredHeading.style.cssText = "font-size:11px;font-weight:800;color:#245c4b;text-transform:uppercase;letter-spacing:.6px;margin:18px 0 8px;";
-        coveredHeading.textContent = `✓ Courses Covered (${coveredCourses.length})`;
-        container.append(coveredHeading);
-
-        coveredCourses.forEach((enrollment) => {
-          const item = document.createElement("div");
-          item.className = "student-course";
-          item.style.cssText = "background:#f5f9f4;border-radius:10px;padding:12px;margin-bottom:8px;border:1px solid #dce8d9;";
-          const icon = document.createElement("div");
-          icon.className = "mini-art";
-          icon.style.cssText = "background:#245c4b;color:#fff;font-weight:700;";
-          icon.textContent = "✓";
-          const details = document.createElement("div");
-          const title = document.createElement("h3");
-          title.textContent = enrollment.course_title;
-          const caption = document.createElement("small");
-          caption.style.color = "#245c4b";
-          caption.textContent = `100% Covered${enrollment.completed_at ? " · Completed " + formatDate(enrollment.completed_at) : ""}` +
-            (enrollment.remarks ? ` · ${enrollment.remarks}` : "");
-          details.append(title, caption);
-          const badge = document.createElement("span");
-          badge.className = "status";
-          badge.style.marginLeft = "auto";
-          badge.textContent = "COVERED";
-          item.append(icon, details, badge);
-          container.append(item);
-        });
-      }
     };
 
-
-        const loadAdminDashboard = async () => {
-      const [{ data: registrations, error }, { data: enrollments, error: enrollError }] = await Promise.all([
-        authClient
-          .from("student_registrations")
-          .select("student_id, full_name, email, phone, home_address, guardian_name, guardian_relationship, guardian_phone, selected_courses, other_course, admission_status, admitted_at, submitted_at")
-          .order("submitted_at", { ascending: false }),
-        authClient
-          .from("student_enrollments")
-          .select("id, student_id, course_title, progress_percent, status")
-          .order("enrolled_at", { ascending: true })
-      ]);
+    const loadAdminDashboard = async () => {
+      const { data: registrations, error } = await authClient
+        .from("student_registrations")
+        .select("student_id, full_name, email, phone, home_address, guardian_name, guardian_relationship, guardian_phone, selected_courses, other_course, submitted_at")
+        .order("submitted_at", { ascending: false });
       if (error) throw error;
-      if (enrollError) throw enrollError;
 
       studentRecords = registrations.map((registration) => ({
-        studentId: registration.student_id,
         name: registration.full_name,
         email: registration.email,
         phone: registration.phone,
@@ -848,136 +782,142 @@
         guardian: registration.guardian_name,
         relationship: registration.guardian_relationship,
         guardianPhone: registration.guardian_phone,
-        admissionStatus: registration.admission_status || "pending",
-        enrollments: (enrollments || []).filter((e) => e.student_id === registration.student_id),
         courses: [
           ...registration.selected_courses.filter((course) => course !== "Other ICT courses"),
           ...(registration.other_course ? [`Other ICT course: ${registration.other_course}`] : [])
         ].join(", "),
         joined: registration.submitted_at
       }));
-
       document.getElementById("admin-student-total").textContent = String(registrations.length);
       document.getElementById("admin-course-total").textContent = String(
         new Set(registrations.flatMap((registration) => registration.selected_courses)).size
       );
       document.getElementById("admin-enrollment-total").textContent =
         String(registrations.reduce((total, registration) => total + registration.selected_courses.length, 0));
-
       renderStudentRecords();
-
-      // Inject Admission & Progress Controls into the Admin Table
-      const table = document.querySelector("#admin-dashboard .student-table");
-      if (!table) return;
-
-      const headRow = table.querySelector("thead tr");
-      if (headRow && !headRow.querySelector(".th-admission")) {
-        const thAdm = document.createElement("th");
-        thAdm.className = "th-admission";
-        thAdm.textContent = "Admission";
-
-        const thProg = document.createElement("th");
-        thProg.className = "th-progress";
-        thProg.textContent = "Learning Progress (%)";
-
-        headRow.append(thAdm, thProg);
-      }
-
-      const bodyRows = [...table.querySelectorAll("tbody tr")];
-      bodyRows.forEach((row, idx) => {
-        const record = studentRecords[idx];
-        if (!record) return;
-
-        // Admission Column
-        const tdAdm = document.createElement("td");
-        if (record.admissionStatus === "admitted") {
-          tdAdm.innerHTML = `<span class="status">✓ Admitted</span>`;
-        } else {
-          const admitBtn = document.createElement("button");
-          admitBtn.type = "button";
-          admitBtn.className = "btn btn-primary";
-          admitBtn.style.cssText = "padding:6px 11px;font-size:11px;";
-          admitBtn.textContent = "Admit Student";
-          admitBtn.onclick = async () => {
-            admitBtn.disabled = true;
-            admitBtn.textContent = "Admitting...";
-            const { error: admErr } = await authClient
-              .from("student_registrations")
-              .update({ admission_status: "admitted", admitted_at: new Date().toISOString() })
-              .eq("student_id", record.studentId);
-            if (admErr) {
-              alert("Failed to admit: " + admErr.message);
-              admitBtn.disabled = false;
-              admitBtn.textContent = "Admit Student";
-            } else {
-              tdAdm.innerHTML = `<span class="status">✓ Admitted</span>`;
-            }
-          };
-          tdAdm.append(admitBtn);
-        }
-
-        // Course Progress Column
-        const tdProg = document.createElement("td");
-        if (!record.enrollments.length) {
-          tdProg.textContent = "No enrollments";
-        } else {
-          record.enrollments.forEach((enr) => {
-            const wrap = document.createElement("div");
-            wrap.style.cssText = "display:flex;align-items:center;gap:6px;margin-bottom:6px;";
-
-            const nameSpan = document.createElement("span");
-            nameSpan.style.cssText = "min-width:120px;font-weight:600;color:#1d2926;";
-            nameSpan.textContent = enr.course_title;
-
-            const inp = document.createElement("input");
-            inp.type = "number";
-            inp.min = "0";
-            inp.max = "100";
-            inp.value = enr.progress_percent ?? 0;
-            inp.style.cssText = "width:56px;padding:4px 6px;border:1px solid #dfe5df;border-radius:6px;font-size:11px;";
-
-            const saveBtn = document.createElement("button");
-            saveBtn.type = "button";
-            saveBtn.className = "btn btn-outline";
-            saveBtn.style.cssText = "padding:4px 9px;font-size:10px;";
-            saveBtn.textContent = enr.progress_percent === 100 ? "✓ Covered" : "Save";
-            if (enr.progress_percent === 100) {
-              saveBtn.style.background = "#e9f1e8";
-            }
-
-            saveBtn.onclick = async () => {
-              const val = Math.max(0, Math.min(100, parseInt(inp.value, 10) || 0));
-              inp.value = val;
-              saveBtn.disabled = true;
-              saveBtn.textContent = "...";
-              const { error: progErr } = await authClient
-                .from("student_enrollments")
-                .update({
-                  progress_percent: val,
-                  status: val === 100 ? "completed" : (val > 0 ? "in_progress" : "not_started"),
-                  completed_at: val === 100 ? new Date().toISOString() : null
-                })
-                .eq("id", enr.id);
-
-              saveBtn.disabled = false;
-              if (progErr) {
-                alert("Error saving progress: " + progErr.message);
-                saveBtn.textContent = "Save";
-              } else {
-                saveBtn.textContent = val === 100 ? "✓ Covered" : "✓ Saved";
-                saveBtn.style.background = val === 100 ? "#e9f1e8" : "#fff";
-              }
-            };
-
-            wrap.append(nameSpan, inp, saveBtn);
-            tdProg.append(wrap);
-          });
-        }
-
-        row.append(tdAdm, tdProg);
-      });
     };
 
+    const enterDashboard = async (user, expectedRole) => {
+      const profile = await fetchProfile(user.id);
+      if (profile.role !== expectedRole) {
+        await authClient.auth.signOut();
+        throw new Error(`This account does not have ${expectedRole} access.`);
+      }
+      if (expectedRole === "student") {
+        await loadStudentDashboard(user, profile);
+      } else {
+        await loadAdminDashboard();
+        document.getElementById("admin-greeting").textContent =
+          `Welcome, ${profile.full_name || user.email}.`;
+      }
+      document.getElementById(`${expectedRole}-login`).classList.add("hidden");
+      document.getElementById(`${expectedRole}-dashboard`).classList.remove("hidden");
+      showPage(expectedRole);
+    };
+
+    const setFormBusy = (form, busy) => {
+      const button = form.querySelector('[type="submit"]');
+      button.disabled = busy;
+      button.style.opacity = busy ? ".7" : "";
+    };
+
+    const displayAuthError = (role, error) => {
+      const message = !authClient
+        ? "Could not load Supabase. Check your internet connection and reload the page."
+        : error.message || "Sign-in failed. Please try again.";
+      showMessage(`${role}-message`, message);
+    };
+
+    document.getElementById("student-search").addEventListener("input", (event) => {
+      renderStudentRecords(event.target.value);
+    });
+
+    document.getElementById("other-course-check").addEventListener("change", (event) => {
+      document.getElementById("other-course").required = event.target.checked;
+    });
+
+    document.getElementById("print-guardian-form").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("student-print-guardian").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("registration-continue").addEventListener("click", async () => {
+      if (pendingRegistrationUser) {
+        try {
+          await enterDashboard(pendingRegistrationUser, "student");
+          document.getElementById("registration-success").classList.add("hidden");
+        } catch (error) {
+          displayAuthError("student", error);
+        }
+        return;
+      }
+
+      document.getElementById("registration-success").classList.add("hidden");
+      setStudentMode("signin");
+      document.getElementById("student-email").value = submittedRegistration?.email || "";
+      showMessage("student-message", "Confirm your email using the link we sent, then sign in here.");
+    });
+
+    document.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      const pageLink = target.closest("[data-page-link]");
+      if (pageLink) {
+        event.preventDefault();
+        showPage(pageLink.dataset.pageLink);
+        return;
+      }
+
+      const scrollLink = target.closest("[data-scroll]");
+      if (scrollLink) {
+        document.getElementById(scrollLink.dataset.scroll).scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const authAction = target.closest("[data-auth-action]");
+      if (authAction) {
+        event.preventDefault();
+        const action = authAction.dataset.authAction;
+        if (action === "signup" || action === "signin") setStudentMode(action);
+        if (action === "reset") {
+          const email = document.getElementById("student-email").value.trim();
+          if (!email) {
+            showMessage("student-message", "Enter your email address first, then choose Forgot password.");
+            return;
+          }
+          if (!authClient) {
+            displayAuthError("student", new Error("Supabase client is unavailable."));
+            return;
+          }
+          authClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.href.split("#")[0] })
+            .then(({ error }) => {
+              if (error) throw error;
+              showMessage("student-message", "If an account exists for that email, a password reset link is on its way.");
+            })
+            .catch((error) => displayAuthError("student", error));
+        }
+        return;
+      }
+
+      const logoutButton = target.closest("[data-logout]");
+      if (logoutButton) {
+        const role = logoutButton.dataset.logout;
+        if (!authClient) return;
+        authClient.auth.signOut().then(({ error }) => {
+          if (error) throw error;
+          document.getElementById(`${role}-dashboard`).classList.add("hidden");
+          document.getElementById(`${role}-login`).classList.remove("hidden");
+          document.querySelector(`[data-login="${role}"]`).reset();
+          if (role === "student") {
+            pendingRegistrationUser = null;
+            setStudentMode("signin");
+          }
+        }).catch((error) => displayAuthError(role, error));
+      }
+    });
 
     document.querySelectorAll("[data-login]").forEach((form) => {
       form.addEventListener("submit", async (event) => {
