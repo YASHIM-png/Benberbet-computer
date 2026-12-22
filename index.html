@@ -1024,5 +1024,361 @@
     const initialPage = location.hash.slice(1);
     if (initialPage === "student" || initialPage === "admin") showPage(initialPage);
   </script>
+
+<!-- BENBERBET ADMIN CONTROLS: Admit Student & Update Progress % -->
+<script>
+(function () {
+  // 1. Connect to your existing Supabase client or initialize one
+  const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+
+  function getClient() {
+    if (window.supabaseClient) return window.supabaseClient;
+    if (window.sb) return window.sb;
+    if (window.supabase && typeof window.supabase.from === 'function') return window.supabase;
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      return window.supabaseClient;
+    }
+    return null;
+  }
+
+  // 2. Admit a student in Supabase
+  async function admitStudent(studentId, btnEl) {
+    const sb = getClient();
+    if (!sb) return alert('Supabase client not found.');
+
+    btnEl.disabled = true;
+    btnEl.textContent = 'Admitting...';
+
+    const { error } = await sb
+      .from('student_registrations')
+      .update({
+        admission_status: 'admitted',
+        admitted_at: new Date().toISOString()
+      })
+      .eq('student_id', studentId);
+
+    if (error) {
+      alert('Error admitting student: ' + error.message);
+      btnEl.disabled = false;
+      btnEl.textContent = 'Admit Student';
+    } else {
+      btnEl.outerHTML = `<span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:600;font-size:12px;">✓ Admitted</span>`;
+    }
+  }
+
+  // 3. Update course progress % (automatically marks completed at 100%)
+  async function saveCourseProgress(enrollmentId, inputEl, btnEl) {
+    const sb = getClient();
+    if (!sb) return alert('Supabase client not found.');
+
+    const val = Math.max(0, Math.min(100, parseInt(inputEl.value, 10) || 0));
+    inputEl.value = val;
+
+    btnEl.disabled = true;
+    const oldText = btnEl.textContent;
+    btnEl.textContent = 'Saving...';
+
+    const { error } = await sb
+      .from('student_enrollments')
+      .update({
+        progress_percent: val,
+        status: val === 100 ? 'completed' : (val > 0 ? 'in_progress' : 'not_started'),
+        completed_at: val === 100 ? new Date().toISOString() : null
+      })
+      .eq('id', enrollmentId);
+
+    btnEl.disabled = false;
+    if (error) {
+      alert('Error updating progress: ' + error.message);
+      btnEl.textContent = oldText;
+    } else {
+      btnEl.textContent = val === 100 ? '✓ Covered' : '✓ Saved';
+      btnEl.style.background = val === 100 ? '#16a34a' : '#2563eb';
+      setTimeout(() => { btnEl.textContent = 'Save'; }, 2000);
+    }
+  }
+
+  // 4. Inject Admission & Course Progress controls into the "Student records" table
+  async function enhanceAdminRecordsTable() {
+    const sb = getClient();
+    if (!sb) return;
+
+    // Only run if an admin is logged in
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return;
+
+    const { data: profile } = await sb
+      .from('profiles')
+      .select('role')
+      .eq('id', session.user.id)
+      .single();
+
+    if (!profile || profile.role !== 'admin') return;
+
+    // Find the Student records table on the page
+    const tables = Array.from(document.querySelectorAll('table'));
+    const targetTable = tables.find(t =>
+      t.textContent.includes('Selected course(s)') && t.textContent.includes('Parent / guardian')
+    );
+    if (!targetTable || targetTable.dataset.enhanced === 'true') return;
+
+    // Fetch registrations & enrollments
+    const [{ data: registrations }, { data: enrollments }] = await Promise.all([
+      sb.from('student_registrations').select('*'),
+      sb.from('student_enrollments').select('*').order('enrolled_at', { ascending: true })
+    ]);
+
+    if (!registrations) return;
+    targetTable.dataset.enhanced = 'true';
+
+    // Add 2 new headers: Admission Status & Learning Progress
+    const headerRow = targetTable.querySelector('thead tr');
+    if (headerRow) {
+      const thAdm = document.createElement('th');
+      thAdm.textContent = 'Admission';
+      thAdm.style.padding = '12px';
+
+      const thProg = document.createElement('th');
+      thProg.textContent = 'Course Progress (%)';
+      thProg.style.padding = '12px';
+
+      headerRow.appendChild(thAdm);
+      headerRow.appendChild(thProg);
+    }
+
+    // Match each table row to its student record by email or name
+    const bodyRows = Array.from(targetTable.querySelectorAll('tbody tr'));
+    bodyRows.forEach(row => {
+      const rowText = row.textContent.toLowerCase();
+      const student = registrations.find(r =>
+        (r.email && rowText.includes(r.email.toLowerCase())) ||
+        (r.full_name && rowText.includes(r.full_name.toLowerCase()))
+      );
+
+      const tdAdm = document.createElement('td');
+      tdAdm.style.padding = '12px';
+      tdAdm.style.verticalAlign = 'top';
+
+      const tdProg = document.createElement('td');
+      tdProg.style.padding = '12px';
+      tdProg.style.verticalAlign = 'top';
+
+      if (!student) {
+        tdAdm.textContent = '—';
+        tdProg.textContent = '—';
+        row.appendChild(tdAdm);
+        row.appendChild(tdProg);
+        return;
+      }
+
+      // Render Admission Button or Admitted Badge
+      if (student.admission_status === 'admitted') {
+        tdAdm.innerHTML = `<span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:600;font-size:12px;">✓ Admitted</span>`;
+      } else {
+        const admitBtn = document.createElement('button');
+        admitBtn.type = 'button';
+        admitBtn.textContent = 'Admit Student';
+        admitBtn.style.cssText = 'padding:6px 12px;border:none;border-radius:6px;background:#16a34a;color:#fff;font-weight:600;font-size:12px;cursor:pointer;';
+        admitBtn.onclick = () => admitStudent(student.student_id, admitBtn);
+        tdAdm.appendChild(admitBtn);
+      }
+
+      // Render Course Progress Inputs
+      const studentCourses = (enrollments || []).filter(e => e.student_id === student.student_id);
+      if (studentCourses.length === 0) {
+        tdProg.textContent = 'No courses';
+      } else {
+        studentCourses.forEach(course => {
+          const itemDiv = document.createElement('div');
+          itemDiv.style.cssText = 'display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:13px;';
+
+          const label = document.createElement('span');
+          label.textContent = course.course_title + ':';
+          label.style.cssText = 'min-width:130px;font-weight:500;';
+
+          const input = document.createElement('input');
+          input.type = 'number';
+          input.min = '0';
+          input.max = '100';
+          input.value = course.progress_percent ?? 0;
+          input.style.cssText = 'width:58px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;';
+
+          const saveBtn = document.createElement('button');
+          saveBtn.type = 'button';
+          saveBtn.textContent = course.progress_percent === 100 ? '✓ Covered' : 'Save';
+          saveBtn.style.cssText = `padding:4px 10px;border:none;border-radius:6px;background:${course.progress_percent === 100 ? '#16a34a' : '#2563eb'};color:#fff;font-size:12px;font-weight:600;cursor:pointer;`;
+          saveBtn.onclick = () => saveCourseProgress(course.id, input, saveBtn);
+
+          itemDiv.appendChild(label);
+          itemDiv.appendChild(input);
+          itemDiv.appendChild(saveBtn);
+          tdProg.appendChild(itemDiv);
+        });
+      }
+
+      row.appendChild(tdAdm);
+      row.appendChild(tdProg);
+    });
+  }
+
+  // Watch for the Admin table to render dynamically
+  const observer = new MutationObserver(() => enhanceAdminRecordsTable());
+  observer.observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('load', enhanceAdminRecordsTable);
+})();
+</script>
+<!-- BENBERBET STUDENT PORTAL: Admission Status & Courses Covered -->
+<script>
+(function () {
+  const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+
+  function getClient() {
+    if (window.supabaseClient) return window.supabaseClient;
+    if (window.sb) return window.sb;
+    if (window.supabase && typeof window.supabase.from === 'function') return window.supabase;
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      return window.supabaseClient;
+    }
+    return null;
+  }
+
+  async function enhanceStudentPortal() {
+    const sb = getClient();
+    if (!sb) return;
+
+    // 1. Check if a student is logged in
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return;
+
+    const userId = session.user.id;
+    const { data: profile } = await sb
+      .from('profiles')
+      .select('role')
+      .eq('id', userId)
+      .single();
+
+    if (!profile || profile.role !== 'student') return;
+
+    // 2. Locate the Student Portal heading ("Keep that momentum going.")
+    const headings = Array.from(document.querySelectorAll('h1, h2, h3'));
+    const portalHeading = headings.find(h =>
+      h.textContent.toLowerCase().includes('keep that momentum going')
+    );
+    if (!portalHeading || portalHeading.dataset.studentEnhanced === 'true') return;
+    portalHeading.dataset.studentEnhanced = 'true';
+
+    // 3. Fetch admission status and enrolled courses
+    const [{ data: registration }, { data: enrollments }] = await Promise.all([
+      sb.from('student_registrations').select('*').eq('student_id', userId).maybeSingle(),
+      sb.from('student_enrollments').select('*').eq('student_id', userId).order('enrolled_at', { ascending: true })
+    ]);
+
+    const courses = enrollments || [];
+    const coveredCourses = courses.filter(c => c.progress_percent === 100 || c.status === 'completed');
+    const activeCourses = courses.filter(c => c.progress_percent < 100 && c.status !== 'completed');
+
+    // 4. Inject Admission Status Banner right under the portal heading
+    const isAdmitted = registration && registration.admission_status === 'admitted';
+    const banner = document.createElement('div');
+    banner.style.cssText = isAdmitted
+      ? 'margin:14px 0 20px;padding:14px 18px;border-radius:10px;background:#dcfce7;border:1px solid #86efac;color:#166534;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;'
+      : 'margin:14px 0 20px;padding:14px 18px;border-radius:10px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;';
+
+    banner.innerHTML = isAdmitted
+      ? `<div>
+           <strong style="font-size:15px;">✓ Admission Status: ADMITTED</strong>
+           <div style="font-size:13px;margin-top:2px;">Congratulations${registration.full_name ? ', ' + registration.full_name : ''}! You have been officially admitted to BENBERBET COMPUTER INSTITUTE.</div>
+         </div>
+         <span style="padding:4px 12px;border-radius:999px;background:#166534;color:#fff;font-size:12px;font-weight:600;">Active Student</span>`
+      : `<div>
+           <strong style="font-size:15px;">⏳ Admission Status: PENDING REVIEW</strong>
+           <div style="font-size:13px;margin-top:2px;">Your application is under review. Please ensure your signed parent/guardian consent form is submitted to the institute.</div>
+         </div>
+         <span style="padding:4px 12px;border-radius:999px;background:#92400e;color:#fff;font-size:12px;font-weight:600;">Pending</span>`;
+
+    portalHeading.parentNode.insertBefore(banner, portalHeading.nextSibling);
+
+    // 5. Render Progress & Courses Covered section under "Your courses"
+    const coursesHeading = headings.find(h => h.textContent.toLowerCase().includes('your courses'));
+    if (!coursesHeading) return;
+
+    const container = document.createElement('div');
+    container.style.cssText = 'margin-top:16px;display:grid;gap:20px;';
+
+    // Summary Bar
+    const summary = document.createElement('div');
+    summary.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;';
+    summary.innerHTML = `
+      <div style="flex:1;min-width:160px;padding:14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+        <div style="font-size:12px;color:#64748b;font-weight:600;">COURSES IN PROGRESS</div>
+        <div style="font-size:24px;font-weight:700;color:#0f172a;margin-top:4px;">${activeCourses.length}</div>
+      </div>
+      <div style="flex:1;min-width:160px;padding:14px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;">
+        <div style="font-size:12px;color:#166534;font-weight:600;">COURSES COVERED (COMPLETED)</div>
+        <div style="font-size:24px;font-weight:700;color:#166534;margin-top:4px;">${coveredCourses.length}</div>
+      </div>
+    `;
+    container.appendChild(summary);
+
+    // Active Learning Progress Cards
+    const activeSection = document.createElement('div');
+    activeSection.innerHTML = `<h4 style="margin:0 0 10px;font-size:15px;color:#0f172a;">Current Learning Progress</h4>`;
+    if (activeCourses.length === 0) {
+      activeSection.innerHTML += `<p style="font-size:13px;color:#64748b;margin:0;">No active courses in progress.</p>`;
+    } else {
+      activeCourses.forEach(c => {
+        const pct = c.progress_percent || 0;
+        const card = document.createElement('div');
+        card.style.cssText = 'padding:14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;margin-bottom:10px;';
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:14px;color:#0f172a;">${c.course_title}</strong>
+            <span style="font-size:13px;font-weight:600;color:#2563eb;">${pct}%</span>
+          </div>
+          <div style="width:100%;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+            <div style="width:${pct}%;height:100%;background:#2563eb;border-radius:999px;transition:width 0.3s;"></div>
+          </div>
+          ${c.remarks ? `<div style="margin-top:8px;font-size:12px;color:#475569;">Instructor note: ${c.remarks}</div>` : ''}
+        `;
+        activeSection.appendChild(card);
+      });
+    }
+    container.appendChild(activeSection);
+
+    // Courses Covered (Completed) Section
+    const coveredSection = document.createElement('div');
+    coveredSection.innerHTML = `<h4 style="margin:0 0 10px;font-size:15px;color:#166534;">✓ Courses Covered</h4>`;
+    if (coveredCourses.length === 0) {
+      coveredSection.innerHTML += `<p style="font-size:13px;color:#64748b;margin:0;">No courses completed yet. Courses appear here once you reach 100% progress.</p>`;
+    } else {
+      coveredCourses.forEach(c => {
+        const dateStr = c.completed_at ? new Date(c.completed_at).toLocaleDateString() : 'Completed';
+        const card = document.createElement('div');
+        card.style.cssText = 'padding:12px 14px;border:1px solid #bbf7d0;border-radius:10px;background:#f0fdf4;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;';
+        card.innerHTML = `
+          <div>
+            <strong style="font-size:14px;color:#166534;">✓ ${c.course_title}</strong>
+            ${c.remarks ? `<div style="font-size:12px;color:#15803d;margin-top:2px;">${c.remarks}</div>` : ''}
+          </div>
+          <span style="padding:3px 10px;border-radius:999px;background:#16a34a;color:#fff;font-size:12px;font-weight:600;">Covered · ${dateStr}</span>
+        `;
+        coveredSection.appendChild(card);
+      });
+    }
+    container.appendChild(coveredSection);
+
+    coursesHeading.parentNode.insertBefore(container, coursesHeading.nextSibling);
+  }
+
+  const observer = new MutationObserver(() => enhanceStudentPortal());
+  observer.observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('load', enhanceStudentPortal);
+})();
+</script>
+
 </body>
 </html>
