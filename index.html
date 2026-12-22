@@ -1029,19 +1029,10 @@
 <script>
 (function () {
   // 1. Connect to your existing Supabase client or initialize one
-  const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
-
-  function getClient() {
-    if (window.supabaseClient) return window.supabaseClient;
-    if (window.sb) return window.sb;
-    if (window.supabase && typeof window.supabase.from === 'function') return window.supabase;
-    if (window.supabase && typeof window.supabase.createClient === 'function') {
-      window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      return window.supabaseClient;
-    }
-    return null;
+    function getClient() {
+    return window.supabaseClient || window.sb || null;
   }
+
 
   // 2. Admit a student in Supabase
   async function admitStudent(studentId, btnEl) {
@@ -1232,19 +1223,10 @@
 <!-- BENBERBET STUDENT PORTAL: Admission Status & Courses Covered -->
 <script>
 (function () {
-  const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
-
-  function getClient() {
-    if (window.supabaseClient) return window.supabaseClient;
-    if (window.sb) return window.sb;
-    if (window.supabase && typeof window.supabase.from === 'function') return window.supabase;
-    if (window.supabase && typeof window.supabase.createClient === 'function') {
-      window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      return window.supabaseClient;
-    }
-    return null;
+   function getClient() {
+    return window.supabaseClient || window.sb || null;
   }
+
 
   async function enhanceStudentPortal() {
     const sb = getClient();
